@@ -1,33 +1,19 @@
-import { useState } from "react";
-
-function Task({ name, desciption, date }) {
-  //O estado da task vai ser se ela já foi concluída ou não
-  const [done, setDone] = useState("");
-
-  function changeChecked() {
-    setDone(!state);
-  }
-
+function Task({ name, description, date, done, onToggle, onButtonClick }) {
   return (
-    <div>
-      <div>
-        <h4>
-          {name}
-        </h4>
+    <div className="task">
+      <div className="title">
+        <h3>{name}</h3>
 
-        <input type="checkbox" checked={done} onClick={changeChecked} />
+        <input type="checkbox" checked={done} onChange={onToggle} />
       </div>
 
-      <p>
-        {desciption}
-      </p>
+      <p>{description}</p>
 
-      <p>
-        {date}
-      </p>
+      <h4>Tarefa criada em {date}</h4>
+
+      <button onClick={onButtonClick}>Deletar</button>
     </div>
-  )
-
+  );
 }
 
 export default Task;
